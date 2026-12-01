@@ -1,10 +1,10 @@
 /* Hljóðstrá service worker: keeps the instrument working without a network.
    The page itself is fetched fresh whenever the network answers (so updates arrive at once)
    and falls back to the saved copy when it does not. Icons and fonts come from the cache. */
-const CACHE = 'hljodstra-v1';
+const CACHE = 'hljodstra-v2';
 const FONTS = 'hljodstra-fonts-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
